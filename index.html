@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AçıkFilm</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0f1115;
+      color: #f3f4f6;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 24px 16px 60px;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #222630;
+    }
+    h1 { font-size: 1.5rem; letter-spacing: 0.3px; }
+    .badge {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      background: #181b22;
+      border: 1px solid #262b36;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #161920;
+      border: 1px solid #242934;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .poster {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #0b0d10;
+    }
+    .content { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .title { font-size: 1.05rem; font-weight: 600; }
+    .meta { font-size: 0.8rem; color: #9ca3af; }
+    .desc { font-size: 0.9rem; color: #d1d5db; line-height: 1.45; flex: 1; }
+    .btn {
+      margin-top: 8px;
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      background: #2563eb;
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 9px 12px;
+      border-radius: 8px;
+    }
+    .empty {
+      text-align: center;
+      padding: 48px 16px;
+      color: #9ca3af;
+      background: #161920;
+      border: 1px dashed #2b303c;
+      border-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>AçıkFilm</h1>
+      <span class="badge">Açık Kaynak &amp; Telifsiz</span>
+    </header>
+    <div id="catalog" class="grid"></div>
+  </div>
+
+  <script>
+    const movies = [
+      {
+        title: "Big Buck Bunny",
+        year: "2008",
+        license: "CC BY 3.0",
+        poster: "https://peach.blender.org/wp-content/uploads/bbb-splash.png",
+        desc: "İri ve kalbi yumuşak bir tavşanın, ormandaki üç yaramaz kemirgenle yaşadığı komik ve renkli kısa animasyon.",
+        watchUrl: "https://peach.blender.org/"
+      },
+      {
+        title: "Sintel",
+        year: "2010",
+        license: "CC BY 3.0",
+        poster: "https://durian.blender.org/wp-content/uploads/2010/06/04_sintel_eyecandy_1920.jpg",
+        desc: "Genç bir kadının, dostu haline gelen yavru ejderhayı bulmak için çıktığı duygusal fantastik yolculuk.",
+        watchUrl: "https://durian.blender.org/"
+      }
+    ];
+
+    const catalog = document.getElementById("catalog");
+
+    if (!movies.length) {
+      catalog.className = "";
+      catalog.innerHTML = '<div class="empty">Katalog şu an boş.</div>';
+    } else {
+      catalog.innerHTML = movies.map(m => `
+        <article class="card">
+          <img class="poster" src="${m.poster}" alt="${m.title}" loading="lazy" />
+          <div class="content">
+            <div class="title">${m.title}</div>
+            <div class="meta">${m.year} • ${m.license}</div>
+            <p class="desc">${m.desc}</p>
+            <a class="btn" href="${m.watchUrl}" target="_blank" rel="noopener noreferrer">İzle / Sayfasına Git</a>
+          </div>
+        </article>
+      `).join("");
+    }
+  </script>
+</body>
+</html>
